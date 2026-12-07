@@ -1,7 +1,7 @@
 # AI, the Future, and Digital Legacy
-Position paper with a practical checklist — v1.0 (candidate)
+Position paper with a practical checklist, v1.0
 Author: Alen Mikulić
-Status: private candidate, 7 Dec 2026. Not published. Needs one outside human reader and the author's approval before release.
+Status: published 7 Dec 2026 at https://ai-digital-legacy.pages.dev/. It has not had an outside review yet, so comments and corrections are welcome.
 
 ## What this is
 This is a position paper. It separates what's happening from what should happen, marks its opinions as opinions, and ends in a checklist you can execute. It argues for one arrangement over the others, so it isn't neutral, and it flags the places where it takes a side.
