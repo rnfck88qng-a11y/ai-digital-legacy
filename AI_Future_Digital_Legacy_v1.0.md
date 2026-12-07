@@ -37,9 +37,9 @@ Keep these apart. They get conflated, and their risk profiles diverge sharply.
 
 **Tier 2.5: The Advisor.** It holds full context, drafts actions and proposes decisions, but a named living human approves every act before it lands. That human is the corpus executor, designated in the directive (VI.1). This is where the paper's core principle (see the Thesis) survives the death of the principal. Authority passes to a person the deceased chose, and the model never holds it.
 
-**Tier 3: The Agent.** A synthetic with authority. It holds keys, signs documents, pays bills, speaks to institutions, and decides in the deceased's posthumous interest. A trustee with a personality.
+**Tier 3: The Agent.** As vendors pitch it, a synthetic with authority. It holds keys, signs documents, pays bills, speaks to institutions, and decides in the deceased's posthumous interest. A trustee with a personality.
 
-The rule: Tier 3 only through a human checkpoint, meaning an advisor with a named living principal who signs, never an autonomous process holding the dead man's keys. That's a weaker product pitch and a far stronger legal position, because a human with standing can be sued and a model can't.
+The rule: Tier 3 only through a human checkpoint. The advisor proposes, the living executor signs, and the system executes only what was signed. The keys stay with that person; the model never gets authority of its own, and no autonomous process holds the dead man's keys. That's a weaker product pitch and a far stronger legal position, because a human with standing can be sued and a model can't.
 
 The usual mistake is jumping to Tier 3 because it sounds impressive, when Tier 3 is where the legal and economic problems live. Start at Tier 1 and earn your way up.
 

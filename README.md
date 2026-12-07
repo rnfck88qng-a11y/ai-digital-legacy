@@ -19,7 +19,7 @@ The paper sorts "digital afterlife" products into four tiers, because their risk
 | 1. Memorial | An archive, a page, a voice reading a letter. Cheap and low risk. |
 | 2. Synthetic | Talks in your register and recalls shared events, built from your messages and recordings. Convincing enough to move people, wrong enough to upset them. |
 | 2.5. Advisor | Drafts actions and proposes decisions. A named living person approves each act before it happens. |
-| 3. Agent | Holds keys, signs documents, pays bills. The paper's rule: only through a human checkpoint. |
+| 3. Agent | Acts in the world: documents, payments, letters to institutions. The paper's rule: the advisor proposes, the living executor signs, and the system executes only what was signed. The keys stay with that person, never with the model. |
 
 It also covers the economics (who pays to keep a model running for decades), the legal gaps (EU AI Act Article 50, data of deceased persons, Croatian rules), and who owns "you" once your messages are training data. It ends with an eight-point checklist you can act on now. It starts with writing a data directive separate from your will and naming a corpus executor, and it includes a kill switch, a list of things you would never say, a synthetic label on every output, and consent before other people's messages go in.
 
