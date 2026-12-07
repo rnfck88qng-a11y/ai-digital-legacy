@@ -50,7 +50,7 @@
   <div>
     <p class="kicker">Companion page · how the gate works</p>
     <h1>SAR: nothing an AI writes goes live without your yes</h1>
-    <p class="lede">An AI agent can write code, posts or settings faster than anyone can watch. SAR puts a vault between what it writes and the real world. Only a signed yes from a person opens it.</p>
+    <p class="lede">An AI agent can write code, posts or settings faster than anyone can watch. SAR puts a vault between what it writes and the real world, and only a signed yes from a person opens it.</p>
     <div class="meta">{{AUTHOR_LINE}}<span>{{DATE}}</span><span>5 min read</span><span>{{LICENCE}}</span></div>
     <div class="cta"><a class="btn main" href="#see">See it work</a><a class="btn" href="https://doi.org/10.5281/zenodo.23280006">The SAR paper</a></div>
   </div>
@@ -76,15 +76,15 @@
 <li><strong>The AI writes and proposes.</strong> It packs the exact change, for example "publish update v2", and takes its fingerprint: a short code that changes if even one character of the change does. The AI signs the proposal with its own key.</li>
 <li><strong>The vault holds it.</strong> The proposal goes to the log. Nothing has reached production yet.</li>
 <li><strong>You are asked.</strong> Your phone shows what the AI wants to do. You approve or reject, and your answer is signed with your own key, which the AI never has.</li>
-<li><strong>The log checks the rules and issues a receipt.</strong> Is the right person answering, and is the answer fresh? Then both your answer and the proposal are added to the log, and you get a receipt.</li>
-<li><strong>The gate checks before anything runs.</strong> Is the receipt valid, and is the change it is about to run the same one you approved, fingerprint for fingerprint? Only then does it go live. If anything is missing or different, the gate stays shut. Engineers call this failing closed.</li>
+<li><strong>The log checks the rules and issues a receipt.</strong> It checks that the right person is answering and that the answer is fresh. If so, it adds your answer and the proposal to the log and gives you a receipt.</li>
+<li><strong>The gate checks before anything runs.</strong> It checks that the receipt is valid and that the change it is about to run has the same fingerprint as the one you approved. Only then does the change go live. If anything is missing or different, the gate stays shut, which engineers call failing closed.</li>
 </ol>
 <p>Later, anyone with the receipt can check who approved what, and when, without asking the company that runs the system.</p>
 </article>
 
 <section class="wide">
   <h2 id="flow-h" style="font:900 clamp(26px,3vw,34px)/1.12 Inter,system-ui,sans-serif;margin:0 0 .4em">The whole flow, both ways</h2>
-  <p class="small" style="margin:0 0 12px">The same story as the picture, as a diagram. The top path is your yes; the red path at the bottom is your no.</p>
+  <p class="small" style="margin:0 0 12px">This diagram tells the same story as the picture. The top path is your yes, and the red path at the bottom is your no.</p>
   <figure class="figbox">
     <iframe id="flow" src="fig/sar-flow.html?theme=light" title="Diagram: AI writes, the vault holds, your phone asks, you approve or reject, the update goes live or stays in the vault" loading="lazy"></iframe>
     <figcaption>Drag or zoom inside the diagram. <a href="fig/sar-flow.html?theme=light">Open it full size</a>.</figcaption>
@@ -94,31 +94,31 @@
 <article>
 <h2 id="stops">What it proves, and what it stops</h2>
 <ul class="parts">
-<li><b>Acting without a yes</b>No receipt, no action. Silence counts as no.</li>
+<li><b>Acting without a yes</b>Nothing runs without a receipt, and silence counts as no.</li>
 <li><b>A swapped change</b>If the AI changes the update after you approved it, the fingerprint no longer matches and the gate stays shut.</li>
 <li><b>A forged approval</b>Only your key can sign your yes, and the AI does not hold it.</li>
 <li><b>Rewriting history</b>The log only grows. An entry cannot be edited or removed without everyone noticing.</li>
 <li><b>Replaying an old yes</b>A receipt is tied to one change and expires; yesterday's yes does not open today's request.</li>
 <li><b>"I never said that"</b>A signed answer in the log is hard to deny later, for you and for the operator.</li>
 </ul>
-<p>The AI also cannot change these rules for itself. The rules, the log and the gate sit outside the AI's reach.</p>
+<p>The AI also cannot change these rules for itself, because the rules, the log and the gate all sit outside its reach.</p>
 
 <h2 id="try">Try it: the request on your phone</h2>
 <div class="trybox">
   <p class="label">ILLUSTRATION · NOT A REAL REQUEST</p>
-  <div id="trywrap"><p style="margin:0 0 14px">A small interactive card, built with the open-source OpenUI library. It loads about 1 MB from a public code server (jsDelivr) only if you ask for it.</p><button type="button" id="load">Show the card</button></div>
+  <div id="trywrap"><p style="margin:0 0 14px">This small interactive card is built with the open-source OpenUI library. It loads about 1 MB from a public code server (jsDelivr), and only if you ask for it.</p><button type="button" id="load">Show the card</button></div>
 </div>
 
 <h2 id="legacy">Why this matters for digital legacy</h2>
 <p>The paper describes four tiers of digital afterlife. The upper two are where SAR fits. A <strong>Tier 2.5 Advisor</strong> drafts letters, sorts accounts and proposes decisions; a <strong>Tier 3 Agent</strong> could actually act. The paper's principle is that a living person stays the final authority.</p>
-<p>A SAR-style vault could make that principle enforceable rather than a promise: the advisor proposes, the living person the deceased chose approves on their own phone, and every act carries a receipt the family can check. This is a possible use, not a built product.</p>
+<p>A SAR-style vault could enforce that principle, so it no longer rests on a promise. The advisor proposes, the living person the deceased chose approves on their own phone, and every act carries a receipt the family can check. This is a possible use, not a built product.</p>
 <p><a href="../#thesis">Read the paper's thesis</a> for the four tiers and the human gate.</p>
 
 <h2 id="limits">Limits and status</h2>
 <ul>
 <li><strong>Keys.</strong> Everything rests on people keeping their signing keys safe. A stolen phone and key is still a problem.</li>
-<li><strong>Privacy.</strong> A log that never forgets meets the EU right to erasure. SAR's answer is to keep personal details encrypted and destroy the key when they must be erased, so the log stays whole but the details become unreadable.</li>
-<li><strong>Approval fatigue.</strong> If people are asked too often, they tap yes without reading. Rules have to send only the decisions that matter.</li>
+<li><strong>Privacy.</strong> A log that never forgets runs into the EU right to erasure. SAR handles this by keeping personal details encrypted and destroying the key when they must be erased. The log stays whole, but the details become unreadable.</li>
+<li><strong>Approval fatigue.</strong> If people are asked too often, they tap yes without reading. The rules have to send people only the decisions that matter.</li>
 <li><strong>Status.</strong> SAR is a research prototype with published code. Work on it is paused, and it is not a product you can install today.</li>
 </ul>
 
