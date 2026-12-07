@@ -1,0 +1,30 @@
+# AI, the Future, and Digital Legacy
+
+> A position paper on AI and digital legacy: four tiers of digital afterlife, who profits, the EU legal gaps and a practical checklist. Its principle: AI advises and proposes; a living human stays the final authority.
+
+Author: Alen Mikulić.
+
+A position paper with a practical checklist on AI and digital legacy: four tiers of digital afterlife (Memorial, Synthetic, Advisor, Agent), the economics, the EU legal gaps (GDPR Recital 27, AI Act Article 50), and what to do now. Core principle: AI advises, organises and proposes; a living human stays the final authority.
+
+## Paper
+
+- [Full text, Markdown](https://ai-digital-legacy.pages.dev/paper.md): the complete paper, version 1.0
+- [Web version](https://ai-digital-legacy.pages.dev/): the same text as a web page
+
+## Sections
+
+- [What this is](https://ai-digital-legacy.pages.dev/#what-this-is)
+- [Thesis](https://ai-digital-legacy.pages.dev/#thesis)
+- [Part I — What the term means now, and why it's about to break](https://ai-digital-legacy.pages.dev/#part-i-what-the-term-means-now-and-why-it-s-abou)
+- [Part II — Four tiers of digital afterlife](https://ai-digital-legacy.pages.dev/#part-ii-four-tiers-of-digital-afterlife)
+- [Part III — The economics, stated plainly](https://ai-digital-legacy.pages.dev/#part-iii-the-economics-stated-plainly)
+- [Part IV — The legal void](https://ai-digital-legacy.pages.dev/#part-iv-the-legal-void)
+- [Part V — Who owns the "you"](https://ai-digital-legacy.pages.dev/#part-v-who-owns-the-you)
+- [Part VI — What to actually do now](https://ai-digital-legacy.pages.dev/#part-vi-what-to-actually-do-now)
+- [Part VII — The uncomfortable part](https://ai-digital-legacy.pages.dev/#part-vii-the-uncomfortable-part)
+- [Conclusion](https://ai-digital-legacy.pages.dev/#conclusion)
+- [Sources](https://ai-digital-legacy.pages.dev/#sources)
+
+## Companion
+
+- [SAR: nothing an AI writes goes live without your yes](https://ai-digital-legacy.pages.dev/sar/): How SAR (Sovereign Acceptance Runtime) works, for general readers: an AI agent's changes wait in a vault until a named person approves that exact change, with a receipt anyone can check. And what it could mean for digital legacy.

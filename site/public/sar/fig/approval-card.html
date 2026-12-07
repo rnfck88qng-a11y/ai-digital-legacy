@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustration: an approval request on your phone</title>
+<!-- OpenUI (thesysdev/openui, MIT) browser bundle; loaded only when the reader asks for this card -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@openuidev/browser-bundle@0.2/dist/openui-styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@openuidev/browser-bundle@0.2/dist/openui-bundle.min.js"></script>
+<style>
+body{margin:0;background:#fff;font-family:Inter,system-ui,sans-serif}
+#card{max-width:460px;margin:0 auto;padding:16px}
+.fail{font:16px/1.5 Inter,system-ui,sans-serif;color:#2B3124;padding:16px}
+</style>
+</head>
+<body>
+<div id="card"></div>
+<!-- The card itself, written in OpenUI Lang 1.0. $decision is local state; the buttons only change what this card shows. -->
+<script type="text/openui" id="src">
+$decision = ""
+root = Card([head, req, status, btns])
+head = CardHeader("Your phone", "Request from the SAR vault")
+req = TextContent("The AI agent wants to publish **update v2** to your website and plant line. It is held in the vault until you answer.")
+status = $decision == "yes" ? ok : $decision == "no" ? held : waiting
+waiting = TextCallout("warning", "Waiting for you", "Nothing reaches production yet.")
+ok = TextCallout("success", "Approved", "The vault opens. Only this exact update goes out, with a receipt.")
+held = TextCallout("danger", "Rejected", "The update stays in the vault. Production is unchanged.")
+btns = Buttons([yes, no, again])
+yes = Button("Approve", @Set($decision, "yes"), "primary")
+no = Button("Reject", @Set($decision, "no"), "secondary", "destructive")
+again = Button("Start again", @Reset($decision), "tertiary")
+</script>
+<script>
+const O = window.__OpenUI, el = document.getElementById("card");
+if (!O) { el.innerHTML = '<p class="fail">The interactive card could not load. It shows a request with Approve and Reject buttons.</p>'; }
+else O.createRoot(el).render(O.React.createElement(O.Renderer, { response: document.getElementById("src").textContent, library: O.openuiChatLibrary }));
+</script>
+</body>
+</html>

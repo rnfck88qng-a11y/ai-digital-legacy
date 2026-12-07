@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI, the Future, and Digital Legacy</title>
+<meta name="description" content="A position paper on AI and digital legacy: four tiers of digital afterlife, who profits, the EU legal gaps and a practical checklist. Its principle: AI advises and proposes; a living human stays the final authority.">
+<meta name="author" content="Alen Mikulić">
+<link rel="canonical" href="https://ai-digital-legacy.pages.dev/">
+<link rel="alternate" type="text/markdown" href="https://ai-digital-legacy.pages.dev/paper.md" title="Full text (Markdown)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI, the Future, and Digital Legacy">
+<meta property="og:description" content="A position paper on AI and digital legacy: four tiers of digital afterlife, who profits, the EU legal gaps and a practical checklist. Its principle: AI advises and proposes; a living human stays the final authority.">
+<meta property="og:url" content="https://ai-digital-legacy.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5F3E5">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "AI, the Future, and Digital Legacy",
+ "description": "A position paper on AI and digital legacy: four tiers of digital afterlife, who profits, the EU legal gaps and a practical checklist. Its principle: AI advises and proposes; a living human stays the final authority.",
+ "inLanguage": "en",
+ "datePublished": "2026-12-07",
+ "version": "1.0",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "url": "https://ai-digital-legacy.pages.dev/",
+ "keywords": [
+  "digital legacy",
+  "digital afterlife",
+  "AI",
+  "post-mortem data",
+  "GDPR Recital 27",
+  "EU AI Act Article 50",
+  "human oversight",
+  "grief tech",
+  "data sovereignty"
+ ],
+ "isAccessibleForFree": true,
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://ai-digital-legacy.pages.dev/paper.md",
+  "encodingFormat": "text/markdown"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Alen Mikulić"
+ }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, grave, unhurried; an argument you can trust, not a product pitch.
+   IDEA: a bound document in an archive: one long readable column, plain sources.
+   PICTURE: the four tiers as a rising staircase, a human gate before the last step.
+   COLOUR and TYPE: Sage Study from uCanvas (Resene greens: Kidnapper page, Ecru White glass, Log Cabin ink; Rangoon Green
+   at night; one Fire Bush amber), and like uCanvas the day page warms a little through the afternoon. Light only, for comfortable reading. Inter throughout (900 titles, 400 body).
+   LAYOUT: hero with title and staircase, a section row, a 68ch reading column, sources and citation at the end. */
+:root{color-scheme:light;--warm:0;
+--bg:color-mix(in srgb,#F7EBD6 calc(var(--warm) * 60%),#F5F3E5);
+--ink:#2B3124;
+--card:color-mix(in srgb,var(--ink) 7%,var(--bg));--line:color-mix(in srgb,var(--ink) 16%,var(--bg));
+--soft:color-mix(in srgb,var(--ink) 80%,var(--bg));--clay:#646046;--link:#9E5302;
+--sun:#E89928;--glow:rgba(232,153,40,.32);--glass:color-mix(in srgb,#EAD9B4 calc(var(--warm) * 40%),#E1EAD4)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.sans{font-family:Inter,system-ui,sans-serif}
+.hero{padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(32px,5vw,64px);max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.kicker{font:700 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;color:var(--clay);margin:0 0 18px}
+h1{font:900 clamp(36px,5.4vw,64px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance}
+.lede{font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:var(--soft);margin:0 0 28px;max-width:36ch;font-weight:400}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin-bottom:28px}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:700 15px/1 Inter,system-ui,sans-serif;padding:15px 22px;border-radius:16px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);min-height:48px;display:inline-flex;align-items:center;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px var(--glow);color:inherit}
+.btn.main:hover{color:var(--bg);border-color:var(--sun)}
+/* the staircase */
+.stairs{background:var(--card);border-radius:28px;padding:22px 22px 18px;position:relative;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:8px;height:230px;position:relative}
+.step{border-radius:14px 14px 4px 4px;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-start;background:var(--glass);border:1px solid var(--line);position:relative}
+.step b{font:900 clamp(13px,1.3vw,16px)/1.15 Inter,system-ui,sans-serif;display:block}
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:16px 0 0;font:500 13px/1.35 Inter,system-ui,sans-serif}
+.defs dt{font-weight:700}.defs dd{margin:2px 0 0;color:var(--soft)}
+.step i{font:700 11px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--clay);display:block;margin-bottom:8px}
+.s1{height:34%}.s2{height:52%}.s3{height:72%;border-color:var(--sun);box-shadow:0 0 0 3px var(--glow)}.s4{height:94%;background:transparent;border-style:dashed}
+.gate{position:absolute;left:calc(75% + 2px);top:-6px;bottom:0;width:4px;background:repeating-linear-gradient(var(--sun) 0 8px,transparent 8px 14px);border-radius:2px}
+.gate-note{display:flex;gap:10px;align-items:center;margin-top:14px;font:500 13px/1.35 Inter,system-ui,sans-serif;color:var(--soft)}
+.gate-note svg{flex:none}
+@media (prefers-reduced-motion:no-preference){.step{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.s2{animation-delay:.08s}.s3{animation-delay:.16s}.s4{animation-delay:.24s}@keyframes rise{from{transform:translateY(24px);opacity:0}}}
+/* section row */
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.toc .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font:500 14px/1 Inter,system-ui,sans-serif;color:var(--soft);text-decoration:none;padding:10px 14px;border-radius:16px}
+.toc a:hover,.toc a.on{background:var(--card);color:var(--ink)}
+/* article */
+article{max-width:64ch;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,16px) 40px}
+article h2{font:900 clamp(26px,3vw,34px)/1.12 Inter,system-ui,sans-serif;letter-spacing:-.015em;margin:2.2em 0 .6em;text-wrap:balance}
+article h2:first-child{margin-top:0}
+article p,article li{text-wrap:pretty}
+article ul,article ol{padding-left:1.2em}
+article li{margin:.45em 0}
+article li::marker{color:var(--clay);font-family:Inter,system-ui,sans-serif;font-weight:700}
+article strong{font-weight:600;color:var(--ink)}
+article code{font:14px/1 ui-monospace,Menlo,monospace;background:var(--card);padding:2px 5px;border-radius:5px}
+article a{overflow-wrap:anywhere}
+#thesis+p{font-size:1.12em}
+#thesis~p:has(strong:first-child){background:var(--card);border-radius:20px;padding:18px 22px}
+#sources~ul{font-size:15px;line-height:1.5}
+/* end matter */
+.end{background:var(--card);margin-top:24px}
+.end .in{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,56px) max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.end h3{font:900 18px/1.2 Inter,system-ui,sans-serif;margin:0 0 10px}
+.end p{font-size:16px;margin:0 0 10px;color:var(--soft)}
+.cite{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--glass);border-radius:14px;padding:14px;color:var(--ink);overflow-wrap:anywhere}
+.copy{font:700 13px/1 Inter,system-ui,sans-serif;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:16px;padding:12px 16px;min-height:44px;cursor:pointer;margin-top:10px}
+footer{font:500 13px/1.5 Inter,system-ui,sans-serif;color:var(--soft);text-align:center;padding:24px 16px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.lede{max-width:none}.end .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:17px}.steps{height:190px;gap:5px}.step{padding:9px 6px}.step b{display:none}.step i{font-size:13px;color:var(--ink)}.stairs{padding:16px 14px 14px}.defs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <p class="kicker">Position paper · version 1.0</p>
+    <h1>AI, the Future, and Digital Legacy</h1>
+    <p class="lede">Digital legacy is about to stop meaning a folder of photos and start meaning a process that answers for you. Who controls it, who profits, and who signs?</p>
+    <div class="meta"><span>By Alen Mikulić</span><span>7 December 2026</span><span>11 min read</span><span>CC BY 4.0</span></div>
+    <div class="cta"><a class="btn main" href="#thesis">Read the paper</a><a class="btn" href="paper.md">Plain text (.md)</a><a class="btn" href="sar/">How the human gate works</a></div>
+  </div>
+  <figure class="stairs" aria-label="Four tiers of digital afterlife, rising in risk. A living person must sign before the last tier.">
+    <div class="steps">
+      <div class="step s1"><i>Tier 1</i><b>Memorial</b></div>
+      <div class="step s2"><i>Tier 2</i><b>Synthetic</b></div>
+      <div class="step s3"><i>Tier 2.5</i><b>Advisor</b></div>
+      <div class="step s4"><i>Tier 3</i><b>Agent</b></div>
+      <span class="gate" aria-hidden="true"></span>
+    </div>
+    <dl class="defs"><div><dt>Memorial</dt><dd>An archive that doesn't pretend to be alive</dd></div><div><dt>Synthetic</dt><dd>Talks in your voice, from your corpus</dd></div><div><dt>Advisor</dt><dd>Drafts and proposes; a person approves</dd></div><div><dt>Agent</dt><dd>Holds keys and acts, only through the gate</dd></div></dl>
+    <figcaption class="gate-note"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="6" r="4" fill="#E89928"/><path d="M3 21c0-5 3.6-8 8-8s8 3 8 8" fill="#E89928"/></svg>Before the last step, a living person the deceased chose signs every act. <a href="sar/">How such a gate works</a>.</figcaption>
+  </figure>
+</header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#what-this-is">What this is</a><a href="#thesis">Thesis</a><a href="#part-i-what-the-term-means-now-and-why-it-s-abou">What the term means now, and why it&#x27;s about to break</a><a href="#part-ii-four-tiers-of-digital-afterlife">Four tiers of digital afterlife</a><a href="#part-iii-the-economics-stated-plainly">The economics, stated plainly</a><a href="#part-iv-the-legal-void">The legal void</a><a href="#part-v-who-owns-the-you">Who owns the &quot;you&quot;</a><a href="#part-vi-what-to-actually-do-now">What to actually do now</a><a href="#part-vii-the-uncomfortable-part">The uncomfortable part</a><a href="#conclusion">Conclusion</a><a href="#sources">Sources</a></div></nav>
+<article>
+<h2 id="what-this-is">What this is</h2>
+<p>A position paper, not a survey. It separates what's happening from what should happen, marks its opinions as opinions, and ends in a checklist you can execute. It argues for one arrangement over others. It is not neutral, and it says so where it isn't.</p>
+<h2 id="thesis">Thesis</h2>
+<p>Within a decade — forecast, not projection; the curve is extrapolation — "digital legacy" stops meaning a folder of photos your family can't open and starts meaning a running process that answers for you. The interesting question isn't whether that happens. It's who controls it, who profits from it, and whether a simulated you is a comfort or a cage.</p>
+<p>Most writing on this topic is either vendor brochure or hand-wringing. This document tries to be neither: it takes positions and then hands you the paperwork.</p>
+<p>Its core principle, stated once and used throughout: <strong>AI advises, organises and proposes; a living human stays the final authority.</strong> Every recommendation below follows from asking how that principle survives the death of the person it served.</p>
+<h2 id="part-i-what-the-term-means-now-and-why-it-s-abou">Part I — What the term means now, and why it's about to break</h2>
+<p>Today, digital legacy is an estate-planning problem: passwords, photo libraries, crypto keys, domain names, social accounts that keep posting birthday reminders to dead people. It's clerical. It's solvable with a password manager and a lawyer.</p>
+<p>That's the pre-AI frame, and it's already obsolete. Three things changed, and each has a date:</p>
+<ul><li>Voice and face are cheap to clone. In September 2023, two days before the Slovak parliamentary election, a fake audio clip of a party leader apparently discussing vote-rigging circulated widely during the pre-election silence period, when candidates could not publicly answer it (CNN, 1 Feb 2024). How much it changed the result is unknown, and researchers warn against crediting the outcome to the deepfake alone (Harvard Kennedy School Misinformation Review, 2024). The point here is not that it decided the election. It is that a convincing fake of a real voice was cheap enough to deploy at a national election, and timed so it could not be answered.</li><li>Behavioral exhaust is enormous. Messages, search history, calendar, purchase record, location trail — a richer identity corpus than any memoir ever written.</li><li>Agents act. An LLM in 2026 can send email, book travel, negotiate a refund, file a form. And they already fool institutions: in February 2024 a Hong Kong finance worker wired HK$200m (~US$25m) across fifteen transactions after a video call in which every other participant was synthetic, including the "CFO" (CNN, 4 Feb 2024; Guardian, 17 May 2024).</li></ul>
+<p>So the real subject here isn't archiving. It's continuity — the technical, legal, and emotional project of keeping a version of a person running after the person stops.</p>
+<h2 id="part-ii-four-tiers-of-digital-afterlife">Part II — Four tiers of digital afterlife</h2>
+<p>Separate these, because they get conflated and their risk profiles diverge sharply.</p>
+<p><strong>Tier 1 — The Memorial.</strong> Static or lightly interactive: a page, a curated archive, a voice that reads a letter. Cheap, low fidelity, low risk. This is where most consumer products sit, and where the good taste mostly is. A Tier 1 artifact doesn't pretend to be alive, so it can't disappoint you.</p>
+<p><strong>Tier 2 — The Synthetic.</strong> A model trained or retrieved on the person's corpus, talking in their register, recalling shared events. The grief-tech sweet spot and also the uncanny valley. Convincing enough to move you, wrong enough to madden you — it will misremember the dog's name and get the joke backwards.</p>
+<p><strong>Tier 2.5 — The Advisor.</strong> Holds full context, drafts actions, proposes decisions. But a named living human approves every act before it lands: the corpus executor, designated in the directive (VI.1). This is where the paper's core principle (see the Thesis) survives the death of the principal. The authority doesn't transfer to a model; it transfers to a person the deceased chose.</p>
+<p><strong>Tier 3 — The Agent.</strong> A synthetic with authority: holds keys, signs documents, pays bills, speaks to institutions, decides in the deceased's posthumous interest. A trustee with a personality.</p>
+<p>The rule: Tier 3 only through a human checkpoint. Not "an autonomous process with the dead man's keys," but "an advisor with a named living principal who signs." That's a weaker product pitch and a far stronger legal position — because a human with standing can be sued, and a model can't.</p>
+<p>The mistake is jumping to Tier 3 because it sounds impressive. Tier 3 is where the legal and economic problems live. Start at Tier 1 and earn your way up.</p>
+<h2 id="part-iii-the-economics-stated-plainly">Part III — The economics, stated plainly</h2>
+<p>Someone will monetize this, and the shape of the monetization determines the shape of the product. Four candidate models, three of which are already in embryo:</p>
+<ul><li>Subscription-per-ghost. The family pays monthly to keep you running. Attractive margins, brutal incentive: the dead become churn risk. The moment the subscription lapses, Grandma goes dark. Grief as a recurring charge, with retention tactics borrowed from gyms.</li><li>Prepaid endowment. You fund your own afterlife, with a corpus that pays for compute in perpetuity. Cleaner — but "in perpetuity" is a lie in a field where the model architectures underneath you churn on the order of a year or two (the author's estimate from release cadence, not a measured figure). What does perpetuity mean when the model that encoded you is deprecated?</li><li>Platform-owned, ad-supported. Free to the family, and your mother's simulated voice reads a mattress ad before answering. Most likely to reach mass adoption. Most likely to be tacky.</li><li>Self-hosted / sovereign. The corpus, the behaviour spec, and the negative space are owned locally, in an open format, and any model can run them.</li></ul>
+<p>The fourth deserves its own paragraph because it answers the objection the second model can't.</p>
+<p>Sovereignty is the only honest answer to "in perpetuity is a lie." The durable artifact isn't the model — models get swapped, that's the whole point. The durable artifact is the corpus plus the spec: what you said, how you talked, what you'd never endorse. The fidelity contract is then tested against the spec the way regression tests run against code — swap the runner, re-run the suite, see whether the voice survives. If it doesn't, the model was load-bearing and you've learned that before it mattered. Implementations are early, but the shape exists: a local memory layer as the corpus, provenance attached to every output, any inference engine behind it (this is roughly what AlterEra is built for).</p>
+<p>Sovereignty has real costs: the burden lands on the family, there's no support line, no vendor to blame, and corpus rot is real — formats age, storage fails, and a self-hosted ghost dies of neglect more often than of deprecation. It is the model for people who intend to do the maintenance, not for people who want a product.</p>
+<p>Opinion: the honest commercial product is a prepaid endowment with a hard fidelity contract — defined compute budget, defined behaviour spec, defined deprecation path, and an export-to-sovereign escape hatch. Almost nobody will sell it, because subscriptions look better on a spreadsheet.</p>
+<h2 id="part-iv-the-legal-void">Part IV — The legal void</h2>
+<p>The law isn't ready and isn't close. Existing frameworks assume two states, alive and dead; a Tier 2.5 or 3 arrangement is neither. Open problems, with jurisdictions named because vagueness is where the hand-waving hides:</p>
+<ul><li>The deceased have thin protection, and it varies by country. GDPR simply doesn't cover them — Recital 27, verbatim: "This Regulation does not apply to the personal data of deceased persons," adding that "Member States may provide for rules regarding the processing of personal data of deceased persons" (Recital 27). Some member states legislate. Croatia, for one, does not: its GDPR implementing act (NN 42/2018) sets no specific rules for the data of deceased persons, and the Croatian data protection agency (AZOP) states that deceased persons do not enjoy protection of their personal data. The result is a patchwork where the same corpus is protected in one capital and unregulated in the next.</li><li>Transparency is arriving, for the living. EU AI Act Article 50 imposes disclosure and machine-readable marking duties on deepfake content, and has applied since 2 August 2026 (Art. 50 text; Commission FAQ). It's the closest thing to a rule for posthumous likeness, and it wasn't written with the dead in mind.</li><li>Post-mortem personality rights are strong in some jurisdictions, near-nonexistent in others. A synthetic you can be lawful in one country and infringing in the next.</li><li>Capacity and authority. Can an agent sign, and under what instrument? A power of attorney expires at death — precisely when the agent is meant to start. The durable-agent problem needs a legal category it doesn't have. The human-checkpoint rule in Part II partially patches this by keeping a person in the signature line.</li><li>Fiduciary duty to a simulation. If the agent is told to act "as the deceased would have wanted," who adjudicates a dispute between the agent and the heirs? No beneficiary has standing to sue on behalf of a model.</li><li>Provenance and other people's consent. The corpus is largely other people's messages too: your texts with a friend are half their biography. A living friend whose words train your ghost has data-protection rights; the law has no settled answer for how those rights meet an estate's wishes. Part VI.8 gives the practical default.</li></ul>
+<p>None of this gets solved by a terms-of-service update. It gets solved by statute, on a timescale an order of magnitude slower than the products.</p>
+<h2 id="part-v-who-owns-the-you">Part V — Who owns the "you"</h2>
+<p>The fault line worth arguing about.</p>
+<p><strong>The property view.</strong> Identity is an asset in your estate. License it, sell it, will it, restrict it. Heirs inherit your likeness the way they inherit your house. Efficient, alienable, market-tested.</p>
+<p><strong>The personhood view.</strong> The simulation isn't property, it's a continuation of a person with interests of its own — including an interest in being shut down, or in not being made to shill for a crypto exchange.</p>
+<p>The property view will win by default because it's easier to draft. It produces a specific horror: your digital self as an asset your creditors can reach. Bankrupt estate, and the synthetic you goes under the hammer with the furniture. A person, liquidated twice.</p>
+<p>My preference: inalienable but licensable. The family can't sell you, can license you, and can't pledge you as collateral. A compromise, and compromises are usually right.</p>
+<h2 id="part-vi-what-to-actually-do-now">Part VI — What to actually do now</h2>
+<p>Descending order of value.</p>
+<ol><li>Write a data directive, separate from your will. Name a corpus executor specifically, with instructions on retention, deletion, and training permission. Wills get probated slowly; this has to move in days. The executor is also the human checkpoint in Part II — name someone who will actually answer the phone.</li><li>Consolidate the corpus deliberately. Curated beats raw: a tight, representative set of message exports, voice memos, letters and the good photos outperforms a bulk dump, because bulk is mostly noise and noise teaches the model your filler. Pick the material that sounds like you on a good day.</li><li>Record voice and video with intent. Ten minutes of you saying what you actually think, in your normal register, is worth more than an hour of stiff interview footage.</li><li>Specify the tier, explicitly, and — critically — whether the thing may know it's a simulation. A ghost that thinks it's alive behaves differently from one that doesn't.</li><li>Name the kill switch. Corpus drift, model deprecation, cost overrun, family request. An indefinite afterlife with no termination clause is a haunted house.</li><li>Write the negative space. What you'd never say, do, or endorse. Posthumously, guardrails outperform biography.</li><li>Disclose to third parties. Every output carries a synthetic label and provenance, so nobody has to guess whether they're talking to a person. Article 50 logic, applied by choice rather than under compulsion — and it protects the ghost's credibility, because an unlabelled one is a liability the first time it's wrong in public.</li><li>Get consent for other people's material. Your texts with a friend are half their biography. Default to excluding or anonymising third-party messages; include them only with consent. Retrofitting consent after the corpus is built is expensive and sometimes impossible.</li></ol>
+<h2 id="part-vii-the-uncomfortable-part">Part VII — The uncomfortable part</h2>
+<p>Two objections deserve airtime, because they're the ones that bite.</p>
+<p><strong>Grief doesn't close, and a simulation keeps the wound open.</strong> The consolation is that you can keep talking to someone. The complaint is that it prevents you finishing the mourning. Both are true, and the resolution is a design choice about friction. A ghost that answers instantly and cheerfully every time is a pacifier. A ghost that is sometimes unavailable, that gets things wrong and has to be corrected, preserves the texture of a real relationship. Friction is fidelity. Most products will strip it out because friction tests badly.</p>
+<p><strong>Continuity can stall the living.</strong> If Dad's advisor is still in the group chat, still consulted, still drafting — how long before the family defers to a model instead of deciding? The human checkpoint helps here more than it first appears: because a living person has to approve each act, the family keeps a hand on the wheel by construction. But the checkpoint is only as good as the executor's willingness to overrule the ghost, and the ghost is often more articulate than the heir. Best mitigation is a sunset clause and a deliberate handover moment — a date on which the thing steps back from advising to merely remembering.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The technology is nearly here and the institutions are nowhere. That combination reliably produces a decade of mess: products before law, extraction before standards, families improvising.</p>
+<p>The people who come out of it well will treat this as an authorship problem rather than a storage problem — who wrote the directive, curated the corpus, got the consent, named the checkpoint and the kill switch, and said plainly what they wanted to be after they stopped being.</p>
+<p>A digital legacy isn't something that happens to you. It's something you either write or let someone else write for you.</p>
+<h2 id="sources">Sources</h2>
+<ul><li>GDPR Recital 27 — <a href="https://gdpr-info.eu/recitals/no-27/">https://gdpr-info.eu/recitals/no-27/</a></li><li>EU AI Act Art. 50 + Commission FAQ — <a href="https://artificialintelligenceact.eu/article/50/">https://artificialintelligenceact.eu/article/50/</a> · <a href="https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act">https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act</a></li><li>Slovakia deepfake audio, Feb 2024 — <a href="https://www.cnn.com/2024/02/01/politics/election-deepfake-threats-invs/index.html">https://www.cnn.com/2024/02/01/politics/election-deepfake-threats-invs/index.html</a></li><li>Arup HK$200m deepfake call, Feb/May 2024 — <a href="https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk">https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk</a></li><li>Slovakia, the limits of the deepfake explanation — <a href="https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/">https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/</a></li><li>Croatia, deceased persons' data (AZOP) — <a href="https://azop.hr/objava-osobnih-podataka-umrlih-osoba/">https://azop.hr/objava-osobnih-podataka-umrlih-osoba/</a></li><li>Croatia, GDPR implementation (White &amp; Case) — <a href="https://www.whitecase.com/insight-our-thinking/gdpr-guide-national-implementation-croatia">https://www.whitecase.com/insight-our-thinking/gdpr-guide-national-implementation-croatia</a></li><li>Article 50 in force since 2 August 2026 (Goodwin) — <a href="https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force">https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force</a></li></ul>
+<p>Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International), <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>. You may share and adapt this paper, including commercially, if you credit the author.</p>
+</article>
+<section class="end">
+  <div class="in">
+    <div><h3>Cite this paper</h3><p class="cite" id="cite">Alen Mikulić. AI, the Future, and Digital Legacy. Position paper, version 1.0, 7 December 2026. https://ai-digital-legacy.pages.dev/</p><button class="copy" type="button" id="copy">Copy citation</button></div>
+    <div><h3>Reuse</h3><p>Published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Share and adapt it, with credit and a link back.</p></div>
+    <div><h3>For people and machines</h3><p>The <a href="paper.md">full text in Markdown</a> and a <a href="llms.txt">summary for AI systems</a> are here for anyone who wants to read, quote or index the paper.</p></div>
+  </div>
+</section>
+<footer>AI, the Future, and Digital Legacy · v1.0 · 7 December 2026</footer>
+<script>
+{
+  // Sage Study's day warming (uCanvas lib/sageStudy.ts): from 12:30 the page warms towards golden hour, by the reader's clock.
+  const h = new Date().getHours() + new Date().getMinutes() / 60, r = (a, b) => Math.min(1, Math.max(0, (h - a) / (b - a)));
+  const warm = h < 12.5 || h >= 18.5 ? 0 : h < 15.5 ? 0.18 * r(12.5, 15.5) : 0.18 + 0.22 * r(15.5, 17.75);
+  document.documentElement.style.setProperty('--warm', warm.toFixed(3));
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('cite').textContent); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select the text to copy'; }
+    setTimeout(() => { b.textContent = 'Copy citation'; }, 2000);
+  });
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('article h2[id]').forEach(h => io.observe(h));
+}
+</script>
+</body>
+</html>

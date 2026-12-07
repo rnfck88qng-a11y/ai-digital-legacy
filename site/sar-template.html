@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAR: nothing an AI writes goes live without your yes</title>
+<meta name="description" content="{{DESC}}">
+{{AUTHOR_META}}
+<link rel="canonical" href="{{URL}}/sar/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SAR: nothing an AI writes goes live without your yes">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}/sar/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5F3E5">
+<script type="application/ld+json">{{JSONLD}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+/* SAR page additions */
+.back{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 0;font:600 14px/1 Inter,system-ui,sans-serif}
+.back a{text-decoration:none}
+.hero.one{grid-template-columns:minmax(0,1fr);max-width:980px;padding-bottom:24px}
+.hero.one .lede{max-width:46ch}
+.wide{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+.figbox{margin:8px 0 0;background:var(--card);border-radius:28px;padding:14px}
+.figbox iframe{display:block;width:100%;border:0;border-radius:18px;background:#F5F3E5}
+.figbox figcaption{font:500 14px/1.5 Inter,system-ui,sans-serif;color:var(--soft);padding:12px 8px 4px}
+#vault{height:640px}
+#flow{height:820px}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 15px/1.4 Inter,system-ui,sans-serif;margin:14px 0 0}
+.keyrow span{display:inline-flex;align-items:center;gap:8px}.keyrow i{display:inline-block;width:24px;height:5px;border-radius:3px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;list-style:none;margin:1em 0}
+.parts li{background:var(--card);border-radius:18px;padding:14px 16px;margin:0}
+.parts b{display:block;font-weight:700}
+.trybox{background:var(--card);border-radius:24px;padding:18px}
+.trybox iframe{display:block;width:100%;height:300px;border:0;border-radius:16px;background:#fff}
+.trybox .label{font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;color:var(--clay);margin:0 0 12px}
+.trybox button{font:700 15px/1 Inter,system-ui,sans-serif;padding:15px 22px;border-radius:16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);min-height:48px;cursor:pointer}
+.small{font-size:15px;color:var(--soft)}
+@media(max-width:700px){#vault{height:560px}#flow{height:640px}.parts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<p class="back"><a href="../">← Back to the paper: AI and digital legacy</a></p>
+<header class="hero one">
+  <div>
+    <p class="kicker">Companion page · how the gate works</p>
+    <h1>SAR: nothing an AI writes goes live without your yes</h1>
+    <p class="lede">An AI agent can write code, posts or settings faster than anyone can watch. SAR puts a vault between what it writes and the real world. Only a signed yes from a person opens it.</p>
+    <div class="meta">{{AUTHOR_LINE}}<span>{{DATE}}</span><span>5 min read</span><span>{{LICENCE}}</span></div>
+    <div class="cta"><a class="btn main" href="#see">See it work</a><a class="btn" href="https://doi.org/10.5281/zenodo.23280006">The SAR paper</a></div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#see">See it work</a><a href="#what">What SAR is</a><a href="#how">How it works</a><a href="#flow-h">The whole flow</a><a href="#stops">What it stops</a><a href="#try">Try it</a><a href="#legacy">Digital legacy</a><a href="#limits">Limits</a><a href="#sources">Sources</a></div></nav>
+
+<section class="wide" style="padding-top:clamp(28px,5vw,56px)">
+  <h2 id="see" class="sans" style="font:900 clamp(26px,3vw,34px)/1.12 Inter,system-ui,sans-serif;margin:0 0 .4em">See it work</h2>
+  <p class="small" style="margin:0 0 12px">Click the picture to switch between approving and rejecting.</p>
+  <figure class="figbox">
+    <iframe id="vault" src="fig/sar-vault.html" title="Animated figure: an AI's update waits in the SAR vault until you approve or reject it on your phone" loading="lazy" scrolling="no"></iframe>
+    <figcaption>An illustration of the idea, not a live system.</figcaption>
+  </figure>
+</section>
+
+<article>
+<h2 id="what">What SAR is</h2>
+<p>SAR stands for <strong>Sovereign Acceptance Runtime</strong>. It is a research design, with working code, for one rule: an AI agent may propose anything, but nothing it proposes takes effect until a named person has approved that exact thing, and the approval can be proven later.</p>
+<p>In the picture the rule is a vault. In SAR the vault is two real parts: a <strong>public log</strong> that records every request and every answer and cannot be rewritten, and a <strong>gate</strong> in front of production that only opens for a valid receipt from that log.</p>
+
+<h2 id="how">How it works</h2>
+<ol>
+<li><strong>The AI writes and proposes.</strong> It packs the exact change, for example "publish update v2", and takes its fingerprint: a short code that changes if even one character of the change does. The AI signs the proposal with its own key.</li>
+<li><strong>The vault holds it.</strong> The proposal goes to the log. Nothing has reached production yet.</li>
+<li><strong>You are asked.</strong> Your phone shows what the AI wants to do. You approve or reject, and your answer is signed with your own key, which the AI never has.</li>
+<li><strong>The log checks the rules and issues a receipt.</strong> Is the right person answering, and is the answer fresh? Then both your answer and the proposal are added to the log, and you get a receipt.</li>
+<li><strong>The gate checks before anything runs.</strong> Is the receipt valid, and is the change it is about to run the same one you approved, fingerprint for fingerprint? Only then does it go live. If anything is missing or different, the gate stays shut. Engineers call this failing closed.</li>
+</ol>
+<p>Later, anyone with the receipt can check who approved what, and when, without asking the company that runs the system.</p>
+</article>
+
+<section class="wide">
+  <h2 id="flow-h" style="font:900 clamp(26px,3vw,34px)/1.12 Inter,system-ui,sans-serif;margin:0 0 .4em">The whole flow, both ways</h2>
+  <p class="small" style="margin:0 0 12px">The same story as the picture, as a diagram. The top path is your yes; the red path at the bottom is your no.</p>
+  <figure class="figbox">
+    <iframe id="flow" src="fig/sar-flow.html?theme=light" title="Diagram: AI writes, the vault holds, your phone asks, you approve or reject, the update goes live or stays in the vault" loading="lazy"></iframe>
+    <figcaption>Drag or zoom inside the diagram. <a href="fig/sar-flow.html?theme=light">Open it full size</a>.</figcaption>
+  </figure>
+</section>
+
+<article>
+<h2 id="stops">What it proves, and what it stops</h2>
+<ul class="parts">
+<li><b>Acting without a yes</b>No receipt, no action. Silence counts as no.</li>
+<li><b>A swapped change</b>If the AI changes the update after you approved it, the fingerprint no longer matches and the gate stays shut.</li>
+<li><b>A forged approval</b>Only your key can sign your yes, and the AI does not hold it.</li>
+<li><b>Rewriting history</b>The log only grows. An entry cannot be edited or removed without everyone noticing.</li>
+<li><b>Replaying an old yes</b>A receipt is tied to one change and expires; yesterday's yes does not open today's request.</li>
+<li><b>"I never said that"</b>A signed answer in the log is hard to deny later, for you and for the operator.</li>
+</ul>
+<p>The AI also cannot change these rules for itself. The rules, the log and the gate sit outside the AI's reach.</p>
+
+<h2 id="try">Try it: the request on your phone</h2>
+<div class="trybox">
+  <p class="label">ILLUSTRATION · NOT A REAL REQUEST</p>
+  <div id="trywrap"><p style="margin:0 0 14px">A small interactive card, built with the open-source OpenUI library. It loads about 1 MB from a public code server (jsDelivr) only if you ask for it.</p><button type="button" id="load">Show the card</button></div>
+</div>
+
+<h2 id="legacy">Why this matters for digital legacy</h2>
+<p>The paper describes four tiers of digital afterlife. The upper two are where SAR fits. A <strong>Tier 2.5 Advisor</strong> drafts letters, sorts accounts and proposes decisions; a <strong>Tier 3 Agent</strong> could actually act. The paper's principle is that a living person stays the final authority.</p>
+<p>A SAR-style vault could make that principle enforceable rather than a promise: the advisor proposes, the living person the deceased chose approves on their own phone, and every act carries a receipt the family can check. This is a possible use, not a built product.</p>
+<p><a href="../#thesis">Read the paper's thesis</a> for the four tiers and the human gate.</p>
+
+<h2 id="limits">Limits and status</h2>
+<ul>
+<li><strong>Keys.</strong> Everything rests on people keeping their signing keys safe. A stolen phone and key is still a problem.</li>
+<li><strong>Privacy.</strong> A log that never forgets meets the EU right to erasure. SAR's answer is to keep personal details encrypted and destroy the key when they must be erased, so the log stays whole but the details become unreadable.</li>
+<li><strong>Approval fatigue.</strong> If people are asked too often, they tap yes without reading. Rules have to send only the decisions that matter.</li>
+<li><strong>Status.</strong> SAR is a research prototype with published code. Work on it is paused, and it is not a product you can install today.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>{{CITE_AUTHOR}}<em>Sovereign Acceptance Runtime: Verifiable Human Ratification and Evidentiary Audit Trails for Autonomous AI Agents under the EU AI Act.</em> Working paper, version 1.2, Zenodo, 2026, CC BY 4.0. <a href="https://doi.org/10.5281/zenodo.23280006">doi.org/10.5281/zenodo.23280006</a></li>
+<li>sar-cose, reference code, version 1.3.0, Zenodo, 2026, Apache-2.0. <a href="https://doi.org/10.5281/zenodo.23341360">doi.org/10.5281/zenodo.23341360</a></li>
+<li>The card above uses OpenUI by Thesys (MIT licence): <a href="https://github.com/thesysdev/openui">github.com/thesysdev/openui</a></li>
+</ul>
+</article>
+
+<section class="end">
+  <div class="in">
+    <div><h3>Cite this page</h3><p class="cite" id="cite">{{CITE_AUTHOR}}SAR: nothing an AI writes goes live without your yes. Companion page to "AI and digital legacy", {{DATE}}. {{URL}}/sar/</p><button class="copy" type="button" id="copy">Copy citation</button></div>
+    <div><h3>Reuse</h3><p>Text published under <a href="{{LICENCE_URL}}">{{LICENCE}}</a>. Share and adapt it, with credit and a link back.</p></div>
+    <div><h3>The paper</h3><p>This page explains one idea from the paper. <a href="../">Read the full paper</a> or its <a href="../paper.md">plain text</a>.</p></div>
+  </div>
+</section>
+<footer>SAR companion page · {{DATE}}</footer>
+<script>
+{
+  const h = new Date().getHours() + new Date().getMinutes() / 60, r = (a, b) => Math.min(1, Math.max(0, (h - a) / (b - a)));
+  const warm = h < 12.5 || h >= 18.5 ? 0 : h < 15.5 ? 0.18 * r(12.5, 15.5) : 0.18 + 0.22 * r(15.5, 17.75);
+  document.documentElement.style.setProperty('--warm', warm.toFixed(3));
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('cite').textContent); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select the text to copy'; }
+    setTimeout(() => { b.textContent = 'Copy citation'; }, 2000);
+  });
+  // size the figure frame to its page (same site), so it never shows a scrollbar
+  const vf = document.getElementById('vault');
+  const fit = () => { try { const d = vf.contentDocument; if (d && d.body) { vf.style.height = '200px'; vf.style.height = (d.documentElement.scrollHeight + 4) + 'px'; } } catch (e) {} };
+  vf.addEventListener('load', () => { fit(); setTimeout(fit, 300); });
+  addEventListener('resize', fit);
+  document.getElementById('load').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'fig/approval-card.html'; f.title = 'Interactive illustration: an approval request on your phone';
+    const w = document.getElementById('trywrap'); w.replaceChildren(f);
+  });
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('h2[id]').forEach(h => io.observe(h));
+}
+</script>
+</body>
+</html>

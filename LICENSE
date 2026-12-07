@@ -1,0 +1,15 @@
+Text, website copy and figures: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Copyright (c) 2026 Alen Mikulić
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt this material for any purpose, including commercially,
+if you give appropriate credit, link to the licence, and indicate if changes were made.
+
+Third-party code included in the built figures (each under the MIT License):
+- Anatomy figure kit, Copyright (c) 2026 Ryan. Inlined in site/figures/sar-gate/sar-vault.html.
+- Archify diagram viewer, Copyright (c) 2026 tt-a1i (Archify), Copyright (c) 2025 Cocoon AI.
+  Inlined in site/figures/sar-flow/sar-flow.html.
+- OpenUI by Thesys (https://github.com/thesysdev/openui), loaded from jsDelivr by
+  site/figures/approval-card.html; not included in this repository.
+The MIT License permits use, copying, modification and distribution, provided the copyright
+notice and permission notice are kept; it comes without warranty of any kind.

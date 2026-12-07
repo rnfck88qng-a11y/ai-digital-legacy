@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+{{AUTHOR_META}}
+<link rel="canonical" href="{{URL}}/">
+<link rel="alternate" type="text/markdown" href="{{URL}}/paper.md" title="Full text (Markdown)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5F3E5">
+<script type="application/ld+json">{{JSONLD}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, grave, unhurried; an argument you can trust, not a product pitch.
+   IDEA: a bound document in an archive: one long readable column, plain sources.
+   PICTURE: the four tiers as a rising staircase, a human gate before the last step.
+   COLOUR and TYPE: Sage Study from uCanvas (Resene greens: Kidnapper page, Ecru White glass, Log Cabin ink; Rangoon Green
+   at night; one Fire Bush amber), and like uCanvas the day page warms a little through the afternoon. Light only, for comfortable reading. Inter throughout (900 titles, 400 body).
+   LAYOUT: hero with title and staircase, a section row, a 68ch reading column, sources and citation at the end. */
+:root{color-scheme:light;--warm:0;
+--bg:color-mix(in srgb,#F7EBD6 calc(var(--warm) * 60%),#F5F3E5);
+--ink:#2B3124;
+--card:color-mix(in srgb,var(--ink) 7%,var(--bg));--line:color-mix(in srgb,var(--ink) 16%,var(--bg));
+--soft:color-mix(in srgb,var(--ink) 80%,var(--bg));--clay:#646046;--link:#9E5302;
+--sun:#E89928;--glow:rgba(232,153,40,.32);--glass:color-mix(in srgb,#EAD9B4 calc(var(--warm) * 40%),#E1EAD4)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.sans{font-family:Inter,system-ui,sans-serif}
+.hero{padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(32px,5vw,64px);max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.kicker{font:700 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;color:var(--clay);margin:0 0 18px}
+h1{font:900 clamp(36px,5.4vw,64px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance}
+.lede{font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:var(--soft);margin:0 0 28px;max-width:36ch;font-weight:400}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin-bottom:28px}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:700 15px/1 Inter,system-ui,sans-serif;padding:15px 22px;border-radius:16px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);min-height:48px;display:inline-flex;align-items:center;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px var(--glow);color:inherit}
+.btn.main:hover{color:var(--bg);border-color:var(--sun)}
+/* the staircase */
+.stairs{background:var(--card);border-radius:28px;padding:22px 22px 18px;position:relative;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:8px;height:230px;position:relative}
+.step{border-radius:14px 14px 4px 4px;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-start;background:var(--glass);border:1px solid var(--line);position:relative}
+.step b{font:900 clamp(13px,1.3vw,16px)/1.15 Inter,system-ui,sans-serif;display:block}
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:16px 0 0;font:500 13px/1.35 Inter,system-ui,sans-serif}
+.defs dt{font-weight:700}.defs dd{margin:2px 0 0;color:var(--soft)}
+.step i{font:700 11px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--clay);display:block;margin-bottom:8px}
+.s1{height:34%}.s2{height:52%}.s3{height:72%;border-color:var(--sun);box-shadow:0 0 0 3px var(--glow)}.s4{height:94%;background:transparent;border-style:dashed}
+.gate{position:absolute;left:calc(75% + 2px);top:-6px;bottom:0;width:4px;background:repeating-linear-gradient(var(--sun) 0 8px,transparent 8px 14px);border-radius:2px}
+.gate-note{display:flex;gap:10px;align-items:center;margin-top:14px;font:500 13px/1.35 Inter,system-ui,sans-serif;color:var(--soft)}
+.gate-note svg{flex:none}
+@media (prefers-reduced-motion:no-preference){.step{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.s2{animation-delay:.08s}.s3{animation-delay:.16s}.s4{animation-delay:.24s}@keyframes rise{from{transform:translateY(24px);opacity:0}}}
+/* section row */
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.toc .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font:500 14px/1 Inter,system-ui,sans-serif;color:var(--soft);text-decoration:none;padding:10px 14px;border-radius:16px}
+.toc a:hover,.toc a.on{background:var(--card);color:var(--ink)}
+/* article */
+article{max-width:64ch;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,16px) 40px}
+article h2{font:900 clamp(26px,3vw,34px)/1.12 Inter,system-ui,sans-serif;letter-spacing:-.015em;margin:2.2em 0 .6em;text-wrap:balance}
+article h2:first-child{margin-top:0}
+article p,article li{text-wrap:pretty}
+article ul,article ol{padding-left:1.2em}
+article li{margin:.45em 0}
+article li::marker{color:var(--clay);font-family:Inter,system-ui,sans-serif;font-weight:700}
+article strong{font-weight:600;color:var(--ink)}
+article code{font:14px/1 ui-monospace,Menlo,monospace;background:var(--card);padding:2px 5px;border-radius:5px}
+article a{overflow-wrap:anywhere}
+#thesis+p{font-size:1.12em}
+#thesis~p:has(strong:first-child){background:var(--card);border-radius:20px;padding:18px 22px}
+#sources~ul{font-size:15px;line-height:1.5}
+/* end matter */
+.end{background:var(--card);margin-top:24px}
+.end .in{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,56px) max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.end h3{font:900 18px/1.2 Inter,system-ui,sans-serif;margin:0 0 10px}
+.end p{font-size:16px;margin:0 0 10px;color:var(--soft)}
+.cite{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--glass);border-radius:14px;padding:14px;color:var(--ink);overflow-wrap:anywhere}
+.copy{font:700 13px/1 Inter,system-ui,sans-serif;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:16px;padding:12px 16px;min-height:44px;cursor:pointer;margin-top:10px}
+footer{font:500 13px/1.5 Inter,system-ui,sans-serif;color:var(--soft);text-align:center;padding:24px 16px 40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.lede{max-width:none}.end .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:17px}.steps{height:190px;gap:5px}.step{padding:9px 6px}.step b{display:none}.step i{font-size:13px;color:var(--ink)}.stairs{padding:16px 14px 14px}.defs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <p class="kicker">Position paper · version {{VERSION}}</p>
+    <h1>{{TITLE}}</h1>
+    <p class="lede">Digital legacy is about to stop meaning a folder of photos and start meaning a process that answers for you. Who controls it, who profits, and who signs?</p>
+    <div class="meta">{{AUTHOR_LINE}}<span>{{DATE}}</span><span>{{MINS}} min read</span><span>{{LICENCE}}</span></div>
+    <div class="cta"><a class="btn main" href="#thesis">Read the paper</a><a class="btn" href="paper.md">Plain text (.md)</a><a class="btn" href="sar/">How the human gate works</a></div>
+  </div>
+  <figure class="stairs" aria-label="Four tiers of digital afterlife, rising in risk. A living person must sign before the last tier.">
+    <div class="steps">
+      <div class="step s1"><i>Tier 1</i><b>Memorial</b></div>
+      <div class="step s2"><i>Tier 2</i><b>Synthetic</b></div>
+      <div class="step s3"><i>Tier 2.5</i><b>Advisor</b></div>
+      <div class="step s4"><i>Tier 3</i><b>Agent</b></div>
+      <span class="gate" aria-hidden="true"></span>
+    </div>
+    <dl class="defs"><div><dt>Memorial</dt><dd>An archive that doesn't pretend to be alive</dd></div><div><dt>Synthetic</dt><dd>Talks in your voice, from your corpus</dd></div><div><dt>Advisor</dt><dd>Drafts and proposes; a person approves</dd></div><div><dt>Agent</dt><dd>Holds keys and acts, only through the gate</dd></div></dl>
+    <figcaption class="gate-note"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="6" r="4" fill="#E89928"/><path d="M3 21c0-5 3.6-8 8-8s8 3 8 8" fill="#E89928"/></svg>Before the last step, a living person the deceased chose signs every act. <a href="sar/">How such a gate works</a>.</figcaption>
+  </figure>
+</header>
+<nav class="toc" aria-label="Sections"><div class="scroll">{{TOC}}</div></nav>
+<article>
+{{BODY}}
+</article>
+<section class="end">
+  <div class="in">
+    <div><h3>Cite this paper</h3><p class="cite" id="cite">{{CITE_AUTHOR}}{{TITLE}}. Position paper, version {{VERSION}}, {{DATE}}. {{URL}}/</p><button class="copy" type="button" id="copy">Copy citation</button></div>
+    <div><h3>Reuse</h3><p>Published under <a href="{{LICENCE_URL}}">{{LICENCE}}</a>. Share and adapt it, with credit and a link back.</p></div>
+    <div><h3>For people and machines</h3><p>The <a href="paper.md">full text in Markdown</a> and a <a href="llms.txt">summary for AI systems</a> are here for anyone who wants to read, quote or index the paper.</p></div>
+  </div>
+</section>
+<footer>{{TITLE}} · v{{VERSION}} · {{DATE}}</footer>
+<script>
+{
+  // Sage Study's day warming (uCanvas lib/sageStudy.ts): from 12:30 the page warms towards golden hour, by the reader's clock.
+  const h = new Date().getHours() + new Date().getMinutes() / 60, r = (a, b) => Math.min(1, Math.max(0, (h - a) / (b - a)));
+  const warm = h < 12.5 || h >= 18.5 ? 0 : h < 15.5 ? 0.18 * r(12.5, 15.5) : 0.18 + 0.22 * r(15.5, 17.75);
+  document.documentElement.style.setProperty('--warm', warm.toFixed(3));
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('cite').textContent); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select the text to copy'; }
+    setTimeout(() => { b.textContent = 'Copy citation'; }, 2000);
+  });
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('article h2[id]').forEach(h => io.observe(h));
+}
+</script>
+</body>
+</html>

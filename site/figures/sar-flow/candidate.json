@@ -1,0 +1,49 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "SAR vault: what the AI writes waits for your yes",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": "sar-flow/sar-flow.html"
+ },
+ "lanes": [
+  { "id": "ai", "label": "AI agent" },
+  { "id": "vault", "label": "SAR vault" },
+  { "id": "phone", "label": "Your phone" },
+  { "id": "prod", "label": "Production" },
+  { "id": "held", "label": "Held in the vault", "variant": "exception" }
+ ],
+ "phases": [
+  { "id": "write", "label": "1 AI writes", "fromCol": 0, "toCol": 0 },
+  { "id": "hold", "label": "2 Vault holds", "fromCol": 1, "toCol": 1 },
+  { "id": "decide", "label": "3 You decide", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+  { "id": "release", "label": "4 Out or kept", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+ ],
+ "mainPath": ["write", "hold", "ask", "yes", "open", "live"],
+ "nodes": [
+  { "id": "write", "lane": "ai", "col": 0, "type": "messagebus", "label": "Writes an update", "sublabel": "update v2 for www and plant" },
+  { "id": "hold", "lane": "vault", "col": 1, "type": "security", "label": "Holds it", "sublabel": "nothing passes yet", "tag": "takes its fingerprint" },
+  { "id": "ask", "lane": "phone", "col": 2, "type": "frontend", "label": "Asks you", "sublabel": "Approve? update v2" },
+  { "id": "yes", "lane": "phone", "col": 3, "type": "security", "label": "You tap Yes", "sublabel": "signed with your key" },
+  { "id": "open", "lane": "vault", "col": 4, "type": "database", "label": "Opens", "sublabel": "same fingerprint?", "tag": "logs it, issues a receipt" },
+  { "id": "live", "lane": "prod", "col": 5, "type": "cloud", "label": "Goes live", "sublabel": "website and plant line" },
+  { "id": "no", "lane": "held", "col": 3, "type": "security", "label": "You tap No", "sublabel": "or never answer" },
+  { "id": "kept", "lane": "held", "col": 5, "type": "security", "label": "Stays in the vault", "sublabel": "production unchanged" }
+ ],
+ "edges": [
+  { "id": "e1", "from": "write", "to": "hold", "label": "sends", "variant": "emphasis" },
+  { "id": "e2", "from": "hold", "to": "ask", "label": "request" },
+  { "id": "e3", "from": "ask", "to": "yes", "label": "approve" },
+  { "id": "e4", "from": "ask", "to": "no", "label": "reject", "variant": "security", "role": "branch" },
+  { "id": "e5", "from": "yes", "to": "open", "label": "signed yes", "variant": "emphasis" },
+  { "id": "e6", "from": "open", "to": "live", "label": "match", "variant": "emphasis" },
+  { "id": "e7", "from": "no", "to": "kept", "label": "rejection logged", "variant": "security", "role": "error" },
+  { "id": "e8", "from": "open", "to": "kept", "label": "changed after yes", "variant": "security", "role": "error" }
+ ],
+ "cards": [
+  { "dot": "amber", "title": "Waiting", "items": ["The vault holds the update until you answer on your phone"] },
+  { "dot": "emerald", "title": "Approved", "items": ["Only the exact update you saw goes out, with a receipt anyone can check"] },
+  { "dot": "rose", "title": "Rejected", "items": ["No, no answer, or a change after your yes: it stays in the vault", "The AI has no key and cannot rewrite the vault's rules"] }
+ ]
+}
