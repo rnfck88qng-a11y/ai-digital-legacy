@@ -144,7 +144,7 @@ function approvePhone() {
 }
 
 function webScreen() {
-  const out = [`<path class="iso-halo" d="${k.haloOf(LAP, 0, 0.1, P)}" style="filter:blur(3px)"/>`];
+  const out = [`<path class="iso-halo" d="${k.haloOf({ ...LAP, r: 2 }, 0, 0.1, P)}" style="filter:blur(3px)"/>`];
   out.push(S(k.slabOf({ ...LAP, r: 2 }, 0, 3, P, 2, 0.6), { tone: "mid" }));
   const keys = [];
   for (let r = 0; r < 4; r++) for (let c = 0; c < 14; c++) keys.push(k.planOutline({ x: LAP.x + 7 + c * 4.6, y: LAP.y + 9 + r * 4.2, w: 3.4, d: 3.1, r: 0.6 }, 3, P));
