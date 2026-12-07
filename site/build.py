@@ -81,6 +81,23 @@ def md_to_html(md):
     return "\n".join(out), toc
 
 
+# Common questions, answered from the paper's own text. Shown on the page and as FAQPage data for search and AI assistants.
+FAQ = [
+    ("What does digital legacy mean once AI is involved?",
+     "It used to mean passwords, photo libraries and accounts your family couldn't open. The paper forecasts that within a decade it will mean a running process that can answer in your voice, draft letters and possibly act for you. The open questions are who controls that process, who profits from it, and who signs off on what it does."),
+    ("What are the four tiers of digital afterlife?",
+     "Tier 1, Memorial: an archive, a page or a voice reading a letter, which doesn't pretend to be alive. Tier 2, Synthetic: talks in your register, built from your messages and recordings. Tier 2.5, Advisor: drafts letters, sorts accounts and proposes decisions, and a named living person approves every act. Tier 3, Agent: acts on money, documents and institutions, but in the paper's rule only on what the living executor has signed."),
+    ("Can an AI act for someone after they die?",
+     "Not on its own authority. A power of attorney ends at death, which is exactly when such an agent would start, and the law has no category for it yet. The paper's rule is that the advisor proposes, a living executor the deceased chose signs, and the system executes only what was signed. The keys stay with that person, because a human with standing can be held to account and a model can't."),
+    ("Does the GDPR protect a deceased person's data?",
+     "No. GDPR Recital 27 says the Regulation does not apply to the personal data of deceased persons and leaves the matter to member states. France lets people leave directives for their data after death (article 85 of the Loi Informatique et Libertés). Croatia has no specific rules, according to its data protection agency AZOP. The same material can be protected in one country and unregulated in the next."),
+    ("What can I do now to prepare my digital legacy?",
+     "Write a data directive separate from your will and name a corpus executor, with a liability cap, costs and insurance paid by the estate, and an alternate. Curate the material instead of dumping everything. Say which tier you allow, name a kill switch and what trips it, and write down what you would never say or endorse. Label every output as synthetic, and get consent before other people's messages go in."),
+    ("Who owns a simulated version of a person?",
+     "The paper sets two views against each other: identity as property your heirs inherit, and the simulation as the continuation of a person with interests of its own. Its preference is inalienable but licensable: the family can license you, but can't sell you or pledge you as collateral."),
+]
+
+
 def main():
     md = open(SITE["paper"], encoding="utf-8").read()
     title = re.search(r"^# (.+)$", md, re.M).group(1).strip()
@@ -107,8 +124,22 @@ def main():
     }
     if author:
         ld["author"] = {"@type": "Person", "name": author}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": SITE["url"] + "/#faq",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    faq_html = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in FAQ)
+    y, m, d = SITE["date"].split("-")
+    cit = [("citation_title", title), ("citation_publication_date", f"{y}/{m}/{d}"), ("citation_online_date", f"{y}/{m}/{d}"),
+           ("citation_language", "en"), ("citation_abstract_html_url", SITE["url"] + "/"), ("citation_fulltext_html_url", SITE["url"] + "/")]
+    if author:
+        first, _, last = author.rpartition(" ")
+        cit.insert(1, ("citation_author", f"{last}, {first}"))
+    cit_meta = "\n".join(f'<meta name="{k}" content="{html.escape(v)}">' for k, v in cit)
+    toc = toc + [("faq", "Common questions")]
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     page = (tpl.replace("{{TITLE}}", html.escape(title))
+               .replace("{{CITATION_META}}", cit_meta)
+               .replace("{{FAQ}}", faq_html)
+               .replace("{{FAQ_JSONLD}}", json.dumps(faq_ld, ensure_ascii=False, indent=1).replace("</", "<\\/"))
                .replace("{{DESC}}", html.escape(desc))
                .replace("{{URL}}", SITE["url"])
                .replace("{{AUTHOR_META}}", f'<meta name="author" content="{html.escape(author)}">' if author else "")
@@ -137,7 +168,8 @@ def main():
         f"and what to do now. Core principle: AI advises, organises and proposes; a living human stays the final authority.\n\n"
         f"## Paper\n\n- [Full text, Markdown]({SITE['url']}/paper.md): the complete paper, version {SITE['version']}\n"
         f"- [Web version]({SITE['url']}/): the same text as a web page\n\n## Sections\n\n{sections}\n\n"
-        f"## Companion\n\n- [SAR: nothing an AI writes goes live without your yes]({SITE['url']}/sar/): {SAR_DESC}\n")
+        f"## Companion\n\n- [SAR: nothing an AI writes goes live without your yes]({SITE['url']}/sar/): {SAR_DESC}\n" +
+        "\n## Common questions\n\n" + "".join(f"### {q}\n\n{a}\n\n" for q, a in FAQ))
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "CCBot", "Bingbot", "Googlebot"]
     open(os.path.join(OUT, "robots.txt"), "w").write(

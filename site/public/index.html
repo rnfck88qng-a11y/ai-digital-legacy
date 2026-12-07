@@ -6,6 +6,13 @@
 <title>AI, the Future, and Digital Legacy</title>
 <meta name="description" content="A position paper on AI and digital legacy: four tiers of digital afterlife, who profits, the EU legal gaps and a practical checklist. Its principle: AI advises and proposes; a living human stays the final authority.">
 <meta name="author" content="Alen Mikulić">
+<meta name="citation_title" content="AI, the Future, and Digital Legacy">
+<meta name="citation_author" content="Mikulić, Alen">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_online_date" content="2026/12/07">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://ai-digital-legacy.pages.dev/">
+<meta name="citation_fulltext_html_url" content="https://ai-digital-legacy.pages.dev/">
 <link rel="canonical" href="https://ai-digital-legacy.pages.dev/">
 <link rel="alternate" type="text/markdown" href="https://ai-digital-legacy.pages.dev/paper.md" title="Full text (Markdown)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -46,6 +53,61 @@
   "@type": "Person",
   "name": "Alen Mikulić"
  }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://ai-digital-legacy.pages.dev/#faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does digital legacy mean once AI is involved?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It used to mean passwords, photo libraries and accounts your family couldn't open. The paper forecasts that within a decade it will mean a running process that can answer in your voice, draft letters and possibly act for you. The open questions are who controls that process, who profits from it, and who signs off on what it does."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are the four tiers of digital afterlife?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tier 1, Memorial: an archive, a page or a voice reading a letter, which doesn't pretend to be alive. Tier 2, Synthetic: talks in your register, built from your messages and recordings. Tier 2.5, Advisor: drafts letters, sorts accounts and proposes decisions, and a named living person approves every act. Tier 3, Agent: acts on money, documents and institutions, but in the paper's rule only on what the living executor has signed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can an AI act for someone after they die?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not on its own authority. A power of attorney ends at death, which is exactly when such an agent would start, and the law has no category for it yet. The paper's rule is that the advisor proposes, a living executor the deceased chose signs, and the system executes only what was signed. The keys stay with that person, because a human with standing can be held to account and a model can't."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the GDPR protect a deceased person's data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. GDPR Recital 27 says the Regulation does not apply to the personal data of deceased persons and leaves the matter to member states. France lets people leave directives for their data after death (article 85 of the Loi Informatique et Libertés). Croatia has no specific rules, according to its data protection agency AZOP. The same material can be protected in one country and unregulated in the next."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What can I do now to prepare my digital legacy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Write a data directive separate from your will and name a corpus executor, with a liability cap, costs and insurance paid by the estate, and an alternate. Curate the material instead of dumping everything. Say which tier you allow, name a kill switch and what trips it, and write down what you would never say or endorse. Label every output as synthetic, and get consent before other people's messages go in."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who owns a simulated version of a person?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The paper sets two views against each other: identity as property your heirs inherit, and the simulation as the continuation of a person with interests of its own. Its preference is inalienable but licensable: the family can license you, but can't sell you or pledge you as collateral."
+   }
+  }
+ ]
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,6 +177,10 @@ article a{overflow-wrap:anywhere}
 #thesis~p:has(strong:first-child){background:var(--card);border-radius:20px;padding:18px 22px}
 #sources~ul{font-size:15px;line-height:1.5}
 /* end matter */
+.faq{max-width:760px;margin:24px auto 0;padding:0 max(5vw,16px)}
+.faq details{border-top:1px solid var(--line,#ddd8c4);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--soft)}
 .end{background:var(--card);margin-top:24px}
 .end .in{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,56px) max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .end h3{font:900 18px/1.2 Inter,system-ui,sans-serif;margin:0 0 10px}
@@ -147,7 +213,7 @@ footer{font:500 13px/1.5 Inter,system-ui,sans-serif;color:var(--soft);text-align
     <figcaption class="gate-note"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="6" r="4" fill="#E89928"/><path d="M3 21c0-5 3.6-8 8-8s8 3 8 8" fill="#E89928"/></svg>Before the last step, a living person the deceased chose signs every act. <a href="sar/">How such a gate works</a>.</figcaption>
   </figure>
 </header>
-<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#what-this-is">What this is</a><a href="#thesis">Thesis</a><a href="#part-i-what-the-term-means-now-and-why-it-s-abou">What the term means now, and why it&#x27;s about to break</a><a href="#part-ii-four-tiers-of-digital-afterlife">Four tiers of digital afterlife</a><a href="#part-iii-the-economics-stated-plainly">The economics, stated plainly</a><a href="#part-iv-the-legal-void">The legal void</a><a href="#part-v-who-owns-the-you">Who owns the &quot;you&quot;</a><a href="#part-vi-what-to-actually-do-now">What to actually do now</a><a href="#part-vii-the-uncomfortable-part">The uncomfortable part</a><a href="#conclusion">Conclusion</a><a href="#sources">Sources</a></div></nav>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#what-this-is">What this is</a><a href="#thesis">Thesis</a><a href="#part-i-what-the-term-means-now-and-why-it-s-abou">What the term means now, and why it&#x27;s about to break</a><a href="#part-ii-four-tiers-of-digital-afterlife">Four tiers of digital afterlife</a><a href="#part-iii-the-economics-stated-plainly">The economics, stated plainly</a><a href="#part-iv-the-legal-void">The legal void</a><a href="#part-v-who-owns-the-you">Who owns the &quot;you&quot;</a><a href="#part-vi-what-to-actually-do-now">What to actually do now</a><a href="#part-vii-the-uncomfortable-part">The uncomfortable part</a><a href="#conclusion">Conclusion</a><a href="#sources">Sources</a><a href="#faq">Common questions</a></div></nav>
 <article>
 <h2 id="what-this-is">What this is</h2>
 <p>This is a position paper. It separates what's happening from what should happen, marks its opinions as opinions, and ends in a checklist you can execute. It argues for one arrangement over the others, so it isn't neutral, and it flags the places where it takes a side.</p>
@@ -201,6 +267,10 @@ footer{font:500 13px/1.5 Inter,system-ui,sans-serif;color:var(--soft);text-align
 <ul><li>GDPR Recital 27 — <a href="https://gdpr-info.eu/recitals/no-27/">https://gdpr-info.eu/recitals/no-27/</a></li><li>EU AI Act Art. 50 + Commission FAQ — <a href="https://artificialintelligenceact.eu/article/50/">https://artificialintelligenceact.eu/article/50/</a> · <a href="https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act">https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act</a></li><li>Slovakia deepfake audio, Feb 2024 — <a href="https://www.cnn.com/2024/02/01/politics/election-deepfake-threats-invs/index.html">https://www.cnn.com/2024/02/01/politics/election-deepfake-threats-invs/index.html</a></li><li>Arup HK$200m deepfake call, Feb/May 2024 — <a href="https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk">https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk</a></li><li>Slovakia, the limits of the deepfake explanation — <a href="https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/">https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/</a></li><li>Croatia, deceased persons' data (AZOP, 8 Dec 2022) — <a href="https://azop.hr/objava-osobnih-podataka-umrlih-osoba/">https://azop.hr/objava-osobnih-podataka-umrlih-osoba/</a></li><li>France, post-mortem directives, art. 85 LIL (CNIL, 31 Oct 2025) — <a href="https://www.cnil.fr/fr/mort-numerique-ou-eternite-virtuelle-que-deviennent-vos-donnees-apres-la-mort-0">https://www.cnil.fr/fr/mort-numerique-ou-eternite-virtuelle-que-deviennent-vos-donnees-apres-la-mort-0</a></li><li>AI Act implementation timeline, Art. 50(2) transition to 2 Dec 2026 (AI Act Service Desk) — <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act">https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act</a></li><li>Croatia, GDPR implementation (White &amp; Case) — <a href="https://www.whitecase.com/insight-our-thinking/gdpr-guide-national-implementation-croatia">https://www.whitecase.com/insight-our-thinking/gdpr-guide-national-implementation-croatia</a></li><li>Article 50 in force since 2 August 2026 (Goodwin) — <a href="https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force">https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force</a></li></ul>
 <p>Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International), <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>. You may share and adapt this paper, including commercially, if you credit the author.</p>
 </article>
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Common questions</h2>
+  <details><summary>What does digital legacy mean once AI is involved?</summary><p>It used to mean passwords, photo libraries and accounts your family couldn&#x27;t open. The paper forecasts that within a decade it will mean a running process that can answer in your voice, draft letters and possibly act for you. The open questions are who controls that process, who profits from it, and who signs off on what it does.</p></details><details><summary>What are the four tiers of digital afterlife?</summary><p>Tier 1, Memorial: an archive, a page or a voice reading a letter, which doesn&#x27;t pretend to be alive. Tier 2, Synthetic: talks in your register, built from your messages and recordings. Tier 2.5, Advisor: drafts letters, sorts accounts and proposes decisions, and a named living person approves every act. Tier 3, Agent: acts on money, documents and institutions, but in the paper&#x27;s rule only on what the living executor has signed.</p></details><details><summary>Can an AI act for someone after they die?</summary><p>Not on its own authority. A power of attorney ends at death, which is exactly when such an agent would start, and the law has no category for it yet. The paper&#x27;s rule is that the advisor proposes, a living executor the deceased chose signs, and the system executes only what was signed. The keys stay with that person, because a human with standing can be held to account and a model can&#x27;t.</p></details><details><summary>Does the GDPR protect a deceased person&#x27;s data?</summary><p>No. GDPR Recital 27 says the Regulation does not apply to the personal data of deceased persons and leaves the matter to member states. France lets people leave directives for their data after death (article 85 of the Loi Informatique et Libertés). Croatia has no specific rules, according to its data protection agency AZOP. The same material can be protected in one country and unregulated in the next.</p></details><details><summary>What can I do now to prepare my digital legacy?</summary><p>Write a data directive separate from your will and name a corpus executor, with a liability cap, costs and insurance paid by the estate, and an alternate. Curate the material instead of dumping everything. Say which tier you allow, name a kill switch and what trips it, and write down what you would never say or endorse. Label every output as synthetic, and get consent before other people&#x27;s messages go in.</p></details><details><summary>Who owns a simulated version of a person?</summary><p>The paper sets two views against each other: identity as property your heirs inherit, and the simulation as the continuation of a person with interests of its own. Its preference is inalienable but licensable: the family can license you, but can&#x27;t sell you or pledge you as collateral.</p></details>
+</section>
 <section class="end">
   <div class="in">
     <div><h3>Cite this paper</h3><p class="cite" id="cite">Alen Mikulić. AI, the Future, and Digital Legacy. Position paper, version 1.1, 7 December 2026. https://ai-digital-legacy.pages.dev/</p><button class="copy" type="button" id="copy">Copy citation</button></div>
