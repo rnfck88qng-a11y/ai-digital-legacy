@@ -1,6 +1,6 @@
 # AI, the Future, and Digital Legacy
 
-A position paper by Alen Mikulić (version 1.0, 7 December 2026) and the website that presents it.
+A position paper by Alen Mikulić (version 1.1, 7 December 2026) and the website that presents it.
 
 **Read it online:** https://ai-digital-legacy.pages.dev/
 

@@ -13,7 +13,7 @@ SITE = {
     "licence": "CC BY 4.0",                         # decided 7 Dec 2026
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "paper": os.path.join(HERE, "..", "AI_Future_Digital_Legacy_v1.0.md"),
-    "version": "1.0",
+    "version": "1.1",
     "date": "2026-12-07",
 }
 OUT = os.path.join(HERE, "public")
@@ -125,12 +125,14 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
     by = f"By {author}. " if author else ""
-    open(os.path.join(OUT, "paper.md"), "w", encoding="utf-8").write(f"# {title}\n\n{by}Version {SITE['version']}, {SITE['date']}. Licence: {SITE['licence']}.\n\n" + body_md.strip() + "\n")
+    cite = (f"Cite as: {author + ', ' if author else ''}{title}. Position paper, version {SITE['version']}, {SITE['date']}. {SITE['url']}/\n"
+            f"Licence: {SITE['licence']} ({SITE['licence_url']}). You may share and adapt this text, including commercially, if you credit the author and link to the source.\n\n")
+    open(os.path.join(OUT, "paper.md"), "w", encoding="utf-8").write(f"# {title}\n\n{by}Version {SITE['version']}, {SITE['date']}.\n\n" + cite + body_md.strip() + "\n")
     shutil.copy(os.path.join(HERE, "favicon.svg"), OUT)
     # AI and search discovery files
     sections = "\n".join(f"- [{t}]({SITE['url']}/#{s})" for s, t in toc)
     open(os.path.join(OUT, "llms.txt"), "w").write(
-         f"# {title}\n\n> {desc}\n\n" + (f"Author: {author}.\n\n" if author else "") + f"A position paper with a practical checklist on AI and digital legacy: four tiers of digital afterlife "
+         f"# {title}\n\n> {desc}\n\n" + (f"Author: {author}.\n\n" if author else "") + cite + f"A position paper with a practical checklist on AI and digital legacy: four tiers of digital afterlife "
         f"(Memorial, Synthetic, Advisor, Agent), the economics, the EU legal gaps (GDPR Recital 27, AI Act Article 50), "
         f"and what to do now. Core principle: AI advises, organises and proposes; a living human stays the final authority.\n\n"
         f"## Paper\n\n- [Full text, Markdown]({SITE['url']}/paper.md): the complete paper, version {SITE['version']}\n"

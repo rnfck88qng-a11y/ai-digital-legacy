@@ -4,11 +4,14 @@
 
 Author: Alen Mikulić.
 
+Cite as: Alen Mikulić, AI, the Future, and Digital Legacy. Position paper, version 1.1, 2026-12-07. https://ai-digital-legacy.pages.dev/
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). You may share and adapt this text, including commercially, if you credit the author and link to the source.
+
 A position paper with a practical checklist on AI and digital legacy: four tiers of digital afterlife (Memorial, Synthetic, Advisor, Agent), the economics, the EU legal gaps (GDPR Recital 27, AI Act Article 50), and what to do now. Core principle: AI advises, organises and proposes; a living human stays the final authority.
 
 ## Paper
 
-- [Full text, Markdown](https://ai-digital-legacy.pages.dev/paper.md): the complete paper, version 1.0
+- [Full text, Markdown](https://ai-digital-legacy.pages.dev/paper.md): the complete paper, version 1.1
 - [Web version](https://ai-digital-legacy.pages.dev/): the same text as a web page
 
 ## Sections
